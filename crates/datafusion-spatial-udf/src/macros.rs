@@ -38,12 +38,6 @@ macro_rules! unary_geometry_udf {
         }
 
         impl ::datafusion::logical_expr::ScalarUDFImpl for $struct {
-            // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-            #[cfg(feature = "df53")]
-            fn as_any(&self) -> &dyn ::std::any::Any {
-                self
-            }
-
             fn name(&self) -> &str {
                 $sql_name
             }
@@ -132,12 +126,6 @@ macro_rules! unary_transform_udf {
         }
 
         impl ::datafusion::logical_expr::ScalarUDFImpl for $struct {
-            // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-            #[cfg(feature = "df53")]
-            fn as_any(&self) -> &dyn ::std::any::Any {
-                self
-            }
-
             fn name(&self) -> &str {
                 $sql_name
             }

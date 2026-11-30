@@ -12,9 +12,6 @@
 //! [`PartitionEvaluator::evaluate_all`] receives the whole partition at once, which is the shape
 //! the cluster run kernels need.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_array::cast::AsArray;
@@ -52,12 +49,6 @@ impl ClusterUdf {
 }
 
 impl WindowUDFImpl for ClusterUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.cluster.sql_name()
     }

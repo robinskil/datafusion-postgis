@@ -1,8 +1,5 @@
 //! Linear reference as DataFusion scalar UDFs.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_schema::{DataType, Field, FieldRef};
@@ -55,12 +52,6 @@ impl NearestUdf {
 }
 
 impl ScalarUDFImpl for NearestUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.names().0
     }
@@ -127,12 +118,6 @@ impl Default for StLineLocatePoint {
 }
 
 impl ScalarUDFImpl for StLineLocatePoint {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_linelocatepoint"
     }
@@ -187,12 +172,6 @@ impl Default for StLineInterpolatePoint {
 }
 
 impl ScalarUDFImpl for StLineInterpolatePoint {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_lineinterpolatepoint"
     }
@@ -259,12 +238,6 @@ impl Default for StProject {
 }
 
 impl ScalarUDFImpl for StProject {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_project"
     }

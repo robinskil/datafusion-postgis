@@ -3,9 +3,6 @@
 //! The whole accumulator state is four `f64` values. A merge is four comparisons. The aggregate
 //! never builds a geometry, so it stays cheap over a whole table.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_array::cast::AsArray;
@@ -57,12 +54,6 @@ fn box_type(input: Option<&GeoArrowType>) -> BoxType {
 }
 
 impl AggregateUDFImpl for StExtent {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         NAME
     }
@@ -226,12 +217,6 @@ impl GatherUdf {
 }
 
 impl AggregateUDFImpl for GatherUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.name
     }

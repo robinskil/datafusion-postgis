@@ -1,8 +1,5 @@
 //! Measurement functions as DataFusion scalar UDFs.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_schema::{DataType, Field, FieldRef};
@@ -35,12 +32,6 @@ impl UnaryMeasureUdf {
 }
 
 impl ScalarUDFImpl for UnaryMeasureUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.measure.sql_name()
     }
@@ -88,12 +79,6 @@ impl BinaryMeasureUdf {
 }
 
 impl ScalarUDFImpl for BinaryMeasureUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.measure.sql_name()
     }

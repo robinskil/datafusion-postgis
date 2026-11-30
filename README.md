@@ -314,11 +314,11 @@ Choose one of two ways to link PROJ:
 
 ```toml
 # Link the PROJ on the machine. This build is fast. It needs PROJ and pkg-config.
-datafusion-spatial = { version = "0.2", features = ["proj"] }
+datafusion-spatial = { version = "0.3", features = ["proj"] }
 
 # Build PROJ from source and link it as a static library.
 # This build needs a C++ toolchain, CMake, sqlite3 and libtiff.
-datafusion-spatial = { version = "0.2", features = ["proj-bundled"] }
+datafusion-spatial = { version = "0.3", features = ["proj-bundled"] }
 ```
 
 ### A limit of the bundled build
@@ -343,27 +343,22 @@ It does not return wrong coordinates.
 
 ## Which DataFusion version
 
-The crate supports more than one DataFusion major. Pick one with a feature.
+The crate picks the DataFusion major with a feature.
 
 | Feature | DataFusion | Arrow | GeoArrow |
 |---|---|---|---|
-| `df53` (default) | 53 | 58 | 0.8 |
-| `df54` | 54 | 58 | 0.8 |
+| `df55` (default) | 55 | 59 | 0.9 |
 
 Take the default:
 
 ```toml
-datafusion-spatial = "0.2"
+datafusion-spatial = "0.3"
 ```
 
-Take DataFusion 54 instead:
+Version 0.2 supports DataFusion 53 and 54 (`df53`, `df54`) on Arrow 58. A DataFusion major needs
+the same Arrow version as GeoArrow, so 0.3 drops them.
 
-```toml
-datafusion-spatial = { version = "0.2", default-features = false, features = ["df54", "sql"] }
-```
-
-Turn off the default before you name another version. Two version features at once is a build
-error, and so is none.
+No version feature is a build error.
 
 The `sql` feature adds the DataFusion SQL parser. `SessionContext::sql` needs it. The library
 itself does not, so you can leave it off.
@@ -418,9 +413,9 @@ You can benchmark and profile that crate without a query engine.
 
 | Crate | Version |
 |---|---|
-| `datafusion` | 53 |
-| `arrow` | 58 |
-| `geoarrow-array`, `geoarrow-schema` | 0.8 |
+| `datafusion` | 55 |
+| `arrow` | 59 |
+| `geoarrow-array`, `geoarrow-schema` | 0.9 |
 | `geo` | 0.33 |
 
 Every crate sets `#![forbid(unsafe_code)]`.

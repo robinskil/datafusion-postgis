@@ -2,9 +2,6 @@
 //!
 //! Only present when the `proj` feature is on.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 
 use arrow_schema::{DataType, FieldRef};
 use datafusion::common::{plan_err, Result};
@@ -45,12 +42,6 @@ impl Default for StTransform {
 }
 
 impl ScalarUDFImpl for StTransform {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_transform"
     }

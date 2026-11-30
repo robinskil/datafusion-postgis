@@ -1,8 +1,5 @@
 //! Structure edits and tessellation as DataFusion scalar UDFs.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_array::{Float64Array, Int32Array};
@@ -42,12 +39,6 @@ impl StructureUdf {
 }
 
 impl ScalarUDFImpl for StructureUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.edit.sql_name()
     }
@@ -98,12 +89,6 @@ impl TessellateUdf {
 }
 
 impl ScalarUDFImpl for TessellateUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.kind.sql_name()
     }
@@ -158,12 +143,6 @@ impl Default for StSnapToGrid {
 }
 
 impl ScalarUDFImpl for StSnapToGrid {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_snaptogrid"
     }
@@ -226,12 +205,6 @@ impl VertexEditUdf {
 }
 
 impl ScalarUDFImpl for VertexEditUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.edit.sql_name()
     }
@@ -348,12 +321,6 @@ impl Default for StDump {
 }
 
 impl ScalarUDFImpl for StDump {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_dump"
     }

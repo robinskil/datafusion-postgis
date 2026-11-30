@@ -3,9 +3,6 @@
 //! `ST_MakePoint` and `ST_MakeEnvelope` adopt their input buffers. A geometry column built from
 //! ordinate columns therefore copies nothing.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_schema::{DataType, FieldRef};
@@ -57,12 +54,6 @@ impl StMakePoint {
 }
 
 impl ScalarUDFImpl for StMakePoint {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.name
     }
@@ -128,12 +119,6 @@ impl StMakeEnvelope {
 }
 
 impl ScalarUDFImpl for StMakeEnvelope {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.name
     }
@@ -194,12 +179,6 @@ impl Default for StMakePolygon {
 }
 
 impl ScalarUDFImpl for StMakePolygon {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_makepolygon"
     }
@@ -258,12 +237,6 @@ impl Default for StMakeLine {
 }
 
 impl ScalarUDFImpl for StMakeLine {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_makeline"
     }

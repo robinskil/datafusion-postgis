@@ -21,30 +21,18 @@
 // One Cargo feature picks the DataFusion major. The chosen crate is renamed to `datafusion` here,
 // so every `use datafusion::...` path below is version independent.
 //
-// The two majors this crate supports both build on arrow 58, which is the version geoarrow 0.8
-// needs. That agreement is the reason both can be offered at all.
+// Each major must agree with geoarrow on the arrow version. DataFusion 55 and geoarrow 0.9 both
+// build on arrow 59.
 
-#[cfg(not(any(feature = "df53", feature = "df54")))]
-compile_error!(
-    "datafusion-spatial needs one DataFusion version feature. Turn on `df53` or `df54`."
-);
-
-#[cfg(all(feature = "df53", feature = "df54"))]
-compile_error!(
-    "datafusion-spatial accepts one DataFusion version feature, not two. Set \
-     `default-features = false` and then turn on `df53` or `df54`."
-);
+#[cfg(not(feature = "df55"))]
+compile_error!("datafusion-spatial needs one DataFusion version feature. Turn on `df55`.");
 
 /// The DataFusion crate this build links against.
 ///
 /// Read DataFusion through this re-export, not through a direct dependency. It cannot drift from
 /// the version these functions were compiled against.
-#[cfg(all(feature = "df53", not(feature = "df54")))]
-pub extern crate datafusion_53 as datafusion;
-
-/// The DataFusion crate this build links against.
-#[cfg(all(feature = "df54", not(feature = "df53")))]
-pub extern crate datafusion_54 as datafusion;
+#[cfg(feature = "df55")]
+pub extern crate datafusion_55 as datafusion;
 
 pub mod join;
 

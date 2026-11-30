@@ -1,8 +1,5 @@
 //! Text and binary conversions as DataFusion scalar UDFs.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_schema::{DataType, Field, FieldRef};
@@ -122,12 +119,6 @@ impl ParseUdf {
 }
 
 impl ScalarUDFImpl for ParseUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.name
     }
@@ -198,12 +189,6 @@ impl Default for StGeoHash {
 }
 
 impl ScalarUDFImpl for StGeoHash {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_geohash"
     }
