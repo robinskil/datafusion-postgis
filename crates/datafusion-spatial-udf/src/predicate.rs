@@ -1,8 +1,5 @@
 //! Spatial predicates as DataFusion scalar UDFs.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_array::{new_null_array, ArrayRef};
@@ -41,12 +38,6 @@ impl PredicateUdf {
 }
 
 impl ScalarUDFImpl for PredicateUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.predicate.sql_name()
     }
@@ -154,12 +145,6 @@ impl DistancePredicateUdf {
 }
 
 impl ScalarUDFImpl for DistancePredicateUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.names().0
     }
@@ -250,12 +235,6 @@ impl Default for StRelate {
 }
 
 impl ScalarUDFImpl for StRelate {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_relate"
     }

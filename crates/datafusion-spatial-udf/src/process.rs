@@ -1,8 +1,5 @@
 //! Process, overlay and affine transforms as DataFusion scalar UDFs.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_array::{Array, Float64Array};
@@ -41,12 +38,6 @@ impl OverlayUdf {
 }
 
 impl ScalarUDFImpl for OverlayUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.operation.sql_name()
     }
@@ -102,12 +93,6 @@ impl ShapeUdf {
 }
 
 impl ScalarUDFImpl for ShapeUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.transform.sql_name()
     }
@@ -158,12 +143,6 @@ impl SizedShapeUdf {
 }
 
 impl ScalarUDFImpl for SizedShapeUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.transform.sql_name()
     }
@@ -226,12 +205,6 @@ impl AffineUdf {
 }
 
 impl ScalarUDFImpl for AffineUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.transform.sql_name()
     }
@@ -313,12 +286,6 @@ impl StIsValid {
 }
 
 impl ScalarUDFImpl for StIsValid {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.names().0
     }

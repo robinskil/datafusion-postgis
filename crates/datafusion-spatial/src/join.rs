@@ -45,7 +45,7 @@ use std::sync::Arc;
 use datafusion::arrow::array::{ArrayRef, RecordBatch, UInt32Array};
 use datafusion::arrow::compute::{concat_batches, take};
 use datafusion::arrow::datatypes::{Schema, SchemaRef};
-use datafusion::common::tree_node::{Transformed, TransformedResult, TreeNode};
+use datafusion::common::tree_node::{Transformed, TransformedResult, TreeNode, TreeNodeRecursion};
 use datafusion::common::{exec_err, internal_err, JoinSide, JoinType, Result};
 use datafusion::config::ConfigOptions;
 use datafusion::execution::TaskContext;
@@ -125,29 +125,13 @@ impl PhysicalOptimizerRule for SpatialJoinRule {
     }
 }
 
-/// Downcast a plan node, whichever way this DataFusion major allows.
-///
-/// DataFusion 53 offers `ExecutionPlan::as_any`. DataFusion 54 dropped it and made `ExecutionPlan`
-/// a subtrait of [`Any`], so the cast goes through a trait upcast instead.
-#[cfg(feature = "df53")]
-fn downcast_plan<T: 'static>(node: &Arc<dyn ExecutionPlan>) -> Option<&T> {
-    node.as_any().downcast_ref::<T>()
-}
-
-/// Downcast a plan node, whichever way this DataFusion major allows.
-#[cfg(feature = "df54")]
+/// Downcast a plan node. `ExecutionPlan` is a subtrait of [`Any`], so the cast goes through a
+/// trait upcast.
 fn downcast_plan<T: 'static>(node: &Arc<dyn ExecutionPlan>) -> Option<&T> {
     (node.as_ref() as &dyn Any).downcast_ref::<T>()
 }
 
-/// Downcast a physical expression. `PhysicalExpr` changed the same way as `ExecutionPlan`.
-#[cfg(feature = "df53")]
-fn downcast_expr<T: 'static>(expr: &Arc<dyn PhysicalExpr>) -> Option<&T> {
-    expr.as_any().downcast_ref::<T>()
-}
-
-/// Downcast a physical expression. `PhysicalExpr` changed the same way as `ExecutionPlan`.
-#[cfg(feature = "df54")]
+/// Downcast a physical expression. `PhysicalExpr` is a subtrait of [`Any`] too.
 fn downcast_expr<T: 'static>(expr: &Arc<dyn PhysicalExpr>) -> Option<&T> {
     (expr.as_ref() as &dyn Any).downcast_ref::<T>()
 }
@@ -276,18 +260,20 @@ impl ExecutionPlan for SpatialJoinExec {
         "SpatialJoinExec"
     }
 
-    // DataFusion 54 made `ExecutionPlan` a subtrait of `Any` and dropped this method.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn properties(&self) -> &Arc<PlanProperties> {
         &self.properties
     }
 
     fn children(&self) -> Vec<&Arc<dyn ExecutionPlan>> {
         vec![&self.left, &self.right]
+    }
+
+    /// The predicate is a kernel, not a physical expression, so the node owns no expressions.
+    fn apply_expressions(
+        &self,
+        _f: &mut dyn FnMut(&Arc<dyn PhysicalExpr>) -> Result<TreeNodeRecursion>,
+    ) -> Result<TreeNodeRecursion> {
+        Ok(TreeNodeRecursion::Continue)
     }
 
     /// The build side is read whole, on every partition, so it must arrive undivided.

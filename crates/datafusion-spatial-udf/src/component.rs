@@ -3,9 +3,6 @@
 //! `ST_PointN`, `ST_InteriorRingN` and `ST_GeometryN` take an index. The index may be a constant
 //! or a column, and a constant is kept as a scalar rather than expanded to one value per row.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 
 use arrow_array::Int32Array;
 use arrow_schema::{DataType, FieldRef};
@@ -49,12 +46,6 @@ impl LineEndUdf {
 }
 
 impl ScalarUDFImpl for LineEndUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.name
     }
@@ -134,12 +125,6 @@ impl IndexedComponentUdf {
 }
 
 impl ScalarUDFImpl for IndexedComponentUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.component.names().0
     }
@@ -229,12 +214,6 @@ impl Default for StExteriorRing {
 }
 
 impl ScalarUDFImpl for StExteriorRing {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_exteriorring"
     }

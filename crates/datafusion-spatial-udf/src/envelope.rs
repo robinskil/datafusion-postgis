@@ -1,8 +1,5 @@
 //! Bounding box functions as DataFusion scalar UDFs.
 
-// Only the df53 `as_any` methods need this.
-#[cfg(feature = "df53")]
-use std::any::Any;
 use std::sync::Arc;
 
 use arrow_array::Float64Array;
@@ -40,12 +37,6 @@ impl BoundUdf {
 }
 
 impl ScalarUDFImpl for BoundUdf {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         self.which.sql_name()
     }
@@ -97,12 +88,6 @@ impl Default for StEnvelope {
 }
 
 impl ScalarUDFImpl for StEnvelope {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_envelope"
     }
@@ -154,12 +139,6 @@ impl Default for StExpand {
 }
 
 impl ScalarUDFImpl for StExpand {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_expand"
     }
@@ -221,12 +200,6 @@ impl Default for StBBoxIntersects {
 }
 
 impl ScalarUDFImpl for StBBoxIntersects {
-    // DataFusion 54 dropped `as_any` from this trait, so it exists on df53 only.
-    #[cfg(feature = "df53")]
-    fn as_any(&self) -> &dyn Any {
-        self
-    }
-
     fn name(&self) -> &str {
         "st_bboxintersects"
     }
